@@ -1,14 +1,18 @@
 export type SpiceLevel = 0 | 1 | 2 | 3;
 
 export interface Product {
-  id: string;
+  id: number;
   name: string;
-  emoji: string;
+  description: string;
   price: number;
-  spice: SpiceLevel;
+  spice_level: SpiceLevel;
   tags: string[];
+  image_emoji: string;
   available: boolean;
-  description?: string;
+}
+
+export interface CartItem extends Product {
+  quantity: number;
 }
 
 export interface Message {

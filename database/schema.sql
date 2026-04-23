@@ -4,7 +4,7 @@ CREATE EXTENSION IF NOT EXISTS vector;
 -- Products table
 CREATE TABLE IF NOT EXISTS products (
   id SERIAL PRIMARY KEY,
-  name VARCHAR(255) NOT NULL,
+  name VARCHAR(255) NOT NULL UNIQUE,
   description TEXT NOT NULL,
   price DECIMAL(10,2) NOT NULL,
   spice_level INTEGER DEFAULT 0 CHECK (spice_level BETWEEN 0 AND 3),
